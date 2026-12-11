@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeys Coffee | Coffee bar &amp; Matcha Bar in Davao City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- HERO + OVERLAY HEADER -->
+  <section class="hero-wrapper" id="home">
+    <header class="site-header">
+      <div class="container header-inner">
+        <!-- Brand & Booking Table Phone -->
+        <div class="header-left">
+          <a href="#home" class="brand">
+            <span class="brand-icon" aria-hidden="true">&#9749;</span>
+            <span class="brand-text">Jeys <small>Coffee</small></span>
+          </a>
+
+          <div class="booking-badge">
+            <span class="phone-icon" aria-hidden="true">&#9742;</span>
+            <div>
+              <small>tel. no</small>
+              <strong>+639505386739</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Centered Navigation -->
+        <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+          <ul>
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#bestsellers">Coffee &amp; Matcha</a></li>
+            <li><a href="#pastries">Pastries</a></li>
+            <li><a href="#reserve">Book a Table</a></li>
+          </ul>
+        </nav>
+
+        <!-- Right Search & Cart Pill -->
+        <div class="header-right">
+          <button type="button" class="icon-btn" id="searchToggle" aria-label="Search menu">&#128269;</button>
+          <button type="button" class="cart-pill" id="cartToggle" aria-label="View Order Bag">
+            <span class="cart-badge" id="cartCount">0</span>
+            <span id="cartTotal">&#8369;0.00</span>
+            <span class="caret">&#9662;</span>
+          </button>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">&#9776;</button>
+        </div>
+      </div>
+
+      <!-- Search Bar Dropdown -->
+      <div class="search-drawer" id="searchDrawer" hidden>
+        <div class="container">
+          <input type="search" id="catalogSearch" placeholder="Search Jeys house blend, Uji matcha, or croissants...">
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Carousel Content -->
+    <div class="hero-slider">
+      <button type="button" class="slider-arrow prev" id="prevSlide" aria-label="Previous slide">&#8249;</button>
+
+      <div class="hero-content">
+        <p class="hero-kicker" id="heroKicker">SINGLE-ORIGIN MINDANAO BEANS &amp; UJI MATCHA</p>
+        <h1 class="hero-title" id="heroTitle">Coffee &amp; Matcha from the Best Plantations</h1>
+        <a href="#bestsellers" class="btn-pill" id="heroCta">Order Pickup</a>
+      </div>
+
+      <button type="button" class="slider-arrow next" id="nextSlide" aria-label="Next slide">&#8250;</button>
+    </div>
+
+  </section>
+
+  <!-- WARM CREAM CATALOG SECTION -->
+  <main>
+    <section class="catalog-section" id="bestsellers">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="script-heading">Best Seller Drinks This Week!</h2>
+          <p class="section-sub">
+            Small-batch Mindanao Arabica and first-harvest ceremonial Uji matcha whisked to order at Jeys Coffee
+          </p>
+        </div>
+
+        <!-- Coffee & Matcha Grid -->
+        <div class="product-grid" id="coffeeGrid">
+          <!-- Populated dynamically via js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Bakery & Pastries Section -->
+    <section class="catalog-section catalog-divider" id="pastries">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="script-heading">Freshly Baked Pairings</h2>
+          <p class="section-sub">
+            Laminated pastries and local cacao bakes pulled from the deck oven at 7:00 AM daily.
+          </p>
+        </div>
+
+        <div class="product-grid" id="pastryGrid">
+          <!-- Populated dynamically via js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Table Reservation Section -->
+    <section class="booking-section" id="reserve">
+      <div class="container booking-grid" id="about">
+        <div class="booking-copy">
+          <span class="eyebrow">F. TORRES ST. &bull; POBLACION DISTRICT</span>
+          <h2 class="script-heading left-align">From High-Altitude Farms to Your Cup</h2>
+          <p>
+            At Jeys Coffee, we pair single-origin espresso with stone-ground ceremonial matcha whisked in traditional bamboo chawan bowls. Order ahead for express counter pickup or reserve a booth for study sessions.
+          </p>
+          <ul class="spec-highlights">
+            <li><strong>Roastery Hours:</strong> Daily, 7:00 AM &ndash; 11:00 PM</li>
+            <li><strong>Signature Bar:</strong> V60 Pour-Over, Ceremonial Matcha, &amp; Cold Drip</li>
+            <li><strong>Express Pickup:</strong> Skip the line with your mobile order ticket</li>
+          </ul>
+        </div>
+
+        <form class="booking-card" id="tableForm" novalidate>
+          <h3>Reserve a Cafe Table</h3>
+          <div class="field">
+            <label for="guestName">Guest Name</label>
+            <input type="text" id="guestName" placeholder="e.g., Camille Reyes" required>
+            <small class="field-error" id="nameErr"></small>
+          </div>
+
+          <div class="field">
+            <label for="seatingChoice">Seating Preference</label>
+            <select id="seatingChoice">
+              <option value="Window Bar (1-2 Pax)">Window Bar (1&ndash;2 Pax)</option>
+              <option value="Study Booth with Outlets (2-4 Pax)">Study Booth with Outlets (2&ndash;4 Pax)</option>
+              <option value="Garden Courtyard Table (4-6 Pax)">Garden Courtyard Table (4&ndash;6 Pax)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="arrivalInput">Reservation Time</label>
+            <input type="time" id="arrivalInput" required>
+            <small class="field-error" id="timeErr"></small>
+          </div>
+
+          <button type="submit" class="btn-pill btn-block">Confirm Table Booking</button>
+          <p class="form-status" id="tableStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Pickup Order Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-drawer-header">
+      <h3>Your Pickup Order</h3>
+      <button type="button" class="close-drawer" id="closeCart" aria-label="Close order bag">&times;</button>
+    </div>
+
+    <ul class="cart-items" id="cartItemsList">
+      <li class="empty-cart">Your order bag is empty.</li>
+    </ul>
+
+    <div class="cart-drawer-footer">
+      <div class="pickup-details">
+        <div class="field compact-field">
+          <label for="pickupName">Name for Cup</label>
+          <input type="text" id="pickupName" placeholder="Enter your name">
+        </div>
+        <div class="field compact-field">
+          <label for="pickupWindow">Pickup Time</label>
+          <select id="pickupWindow">
+            <option value="ASAP (10-15 mins)">ASAP (10&ndash;15 mins)</option>
+            <option value="In 30 minutes">In 30 minutes</option>
+            <option value="In 1 hour">In 1 hour</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cart-summary">
+        <span>Total Payable at Counter</span>
+        <strong id="drawerTotal">&#8369;0.00</strong>
+      </div>
+
+      <button type="button" class="btn-pill btn-block" id="checkoutBtn">Place Pickup Order</button>
+      <div class="checkout-receipt" id="checkoutReceipt" hidden></div>
+      <p class="checkout-error" id="checkoutError"></p>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Jeys Coffee</strong> &bull; F. Torres St., Poblacion District, Davao City</p>
+      <p>&copy; 2026 Jeys Specialty Coffee.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
